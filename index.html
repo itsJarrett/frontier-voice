@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Frontier Voice</title>
+    <meta name="description" content="Hands-free voice wrapper for frontier models: talk to Claude, GPT and Gemini with adjustable thinking." />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Frontier Voice" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="dot"></span>Frontier Voice</div>
+        <button id="btn-new" class="icon" type="button" title="New conversation" aria-label="New conversation">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button id="btn-settings" class="icon" type="button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              d="M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 2.9-2 1.7v2.2l2 1.7-1.7 2.9-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-2.9 2-1.7v-2.2l-2-1.7 1.7-2.9 2.5.9 1.9-1.1z"
+            />
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </button>
+      </header>
+
+      <main id="log" class="log" aria-live="polite"></main>
+
+      <section class="dock">
+        <div id="interim" class="interim" hidden></div>
+        <p id="status" class="status"></p>
+        <div class="orb-row">
+          <button id="btn-hands" class="side-toggle" type="button" aria-pressed="false" title="Hands-free mode for the car">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 16v-3l2.2-5.2A2 2 0 0 1 8 6.5h8a2 2 0 0 1 1.8 1.3L20 13v3zM4 13h16M5 16v2.5h3V16M16 16v2.5h3V16" />
+              <circle cx="7.6" cy="14.4" r="1" fill="currentColor" />
+              <circle cx="16.4" cy="14.4" r="1" fill="currentColor" />
+            </svg>
+            <span>Hands-free</span>
+          </button>
+          <button id="orb" class="orb" type="button" data-phase="idle" aria-label="Talk">
+            <span class="orb-ring"></span>
+            <span class="orb-core"></span>
+            <span id="orb-label" class="orb-label">Tap to talk</span>
+          </button>
+          <button id="btn-web" class="side-toggle" type="button" aria-pressed="false" title="Let the frontier model search the web">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+            </svg>
+            <span>Web</span>
+          </button>
+        </div>
+        <div class="controls">
+          <div class="seg think" id="think-seg" role="group" aria-label="Frontier thinking level"></div>
+          <div class="seg" id="route-seg" role="group" aria-label="Routing"></div>
+          <button id="models-line" class="models-line" type="button" title="Models and settings"></button>
+        </div>
+        <form id="composer" class="composer" autocomplete="off">
+          <input id="text-in" type="text" placeholder="Or type a question…" enterkeyhint="send" aria-label="Type a question" />
+          <button type="submit" class="send">Send</button>
+        </form>
+      </section>
+    </div>
+    <dialog id="settings" class="sheet" aria-label="Settings"></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

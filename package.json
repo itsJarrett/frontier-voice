@@ -1,0 +1,23 @@
+{
+  "name": "frontier-voice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hands-free voice wrapper for frontier models (OpenAI, Anthropic, Gemini) with a fast voice model in front.",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
